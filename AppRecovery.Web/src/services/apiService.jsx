@@ -52,11 +52,6 @@ export const apiService = {
     return response.data;
   },
 
-  async startRecovery(data) {
-    const response = await axios.post(`${import.meta.env.VITE_API_GENERAL_ROOT}Recovery/start-recovery`, data);
-    return response.data;
-  },
-
   async verifyCode(data) {
     const response = await axios.post(`${import.meta.env.VITE_API_GENERAL_ROOT}ActiveDirectory/VerifyRecoveryCode`, data);
     return response.data;
