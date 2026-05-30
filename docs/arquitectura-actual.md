@@ -1,8 +1,14 @@
 # Arquitectura del Sistema AppRecovery — USFQ
 
-**Versión:** 1.0  
-**Fecha:** 2026-05-30  
-**Commit de referencia:** `1e14343` — tag `baseline-pre-react-migration`
+**Versión:** 1.1 — Arquitectura consolidada  
+**Fecha última actualización:** 2026-05-30  
+**Commit de referencia:** `5a41d02` — tag `v1.1.0-external-active-directory`  
+**Commit baseline anterior:** `1e14343` — tag `baseline-pre-react-migration`
+
+> **Cambio en v1.1:** `AppRecovery.Api` eliminado del working tree.
+> Arquitectura vigente: `AppRecovery.Web → APIs externas ActiveDirectory (USFQ)`.
+> Respaldo: `C:\Respaldos\AppRecovery_Modern\AppRecovery.Api-backup-2026-05-30.zip`  
+> Decisión documentada en: `docs/decision-eliminar-apprecovery-api.md`
 
 ---
 
@@ -89,7 +95,41 @@ El sistema opera sobre cuentas reales de Active Directory. Un error en el flujo 
 
 ---
 
-## Arquitectura actual (Flujo A)
+## Arquitectura vigente (desde v1.1)
+
+```mermaid
+graph TD
+    U[Usuario Browser] --> R[React SPA\napp-recovery-devl.usfq.edu.ec]
+
+    R -->|GET /GetADAccountBy...\nBuscar cuenta| AA[ActiveDirectory API\napi-account-devl.usfq.edu.ec]
+    R -->|POST /CreateRecoveryRequest\nRegistrar solicitud OTP| AA
+    R -->|GET /GetRecoveryInfo\nRestaurar sesión ?rid=| AA
+    R -->|POST /VerifyRecoveryCode\nValidar OTP| AA
+    R -->|POST /ChangePassword\nCambiar contraseña AD| AA
+
+    R -->|POST /connect/token\nObtener token OAuth| IS[OAuth Identity Service\nwsidentity.usfq.edu.ec]
+    R -->|POST /SendMail\nEnviar correo OTP y recordatorio| MS[Mail Service\nwsmail.usfq.edu.ec]
+
+    AA --> AD[Active Directory\nCambio de contraseña]
+
+    style R fill:#dbeafe,stroke:#2563eb
+    style AA fill:#fef9c3,stroke:#ca8a04
+    style IS fill:#fef9c3,stroke:#ca8a04
+    style MS fill:#fef9c3,stroke:#ca8a04
+    style AD fill:#f3f4f6,stroke:#6b7280
+```
+
+**Flujo de datos vigente:**
+```
+Frontend React
+  ├─► ActiveDirectory API  (búsqueda de cuentas, OTP, verificación, cambio de contraseña)
+  ├─► OAuth Identity Service  (obtención de tokens Bearer)
+  └─► Mail Service  (envío de correos de OTP y recordatorio de cuenta)
+```
+
+---
+
+## Arquitectura anterior (Flujo A — histórico)
 
 ```mermaid
 graph TD
