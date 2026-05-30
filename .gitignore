@@ -1,0 +1,67 @@
+# ============================================================
+# RESPALDOS / ARCHIVOS COMPRIMIDOS
+# ============================================================
+*.rar
+*.zip
+*.7z
+*.tar.gz
+
+# ============================================================
+# SECRETOS — NUNCA COMMITEAR
+# ============================================================
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+.env.*.local
+# Para compartir estructura sin valores reales usar: .env.example
+
+# ============================================================
+# CONFIGURACIÓN CON VALORES REALES (usar appsettings.example.json)
+# ============================================================
+# appsettings.json se commitea sanitizado (sin secretos reales)
+# Los valores reales se configuran en variables de entorno de IIS
+appsettings.Production.json
+appsettings.Staging.json
+
+# ============================================================
+# BUILD — AppRecovery.Api (.NET)
+# ============================================================
+AppRecovery.Api/bin/
+AppRecovery.Api/obj/
+AppRecovery.Api/publish/
+
+# ============================================================
+# BUILD — AppRecovery.Web (Vite / React)
+# ============================================================
+AppRecovery.Web/node_modules/
+AppRecovery.Web/dist/
+AppRecovery.Web/dist-ssr/
+AppRecovery.Web/.vite/
+
+# ============================================================
+# IDE / EDITORES
+# ============================================================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+.idea/
+
+# ============================================================
+# SISTEMA OPERATIVO
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# LOGS
+# ============================================================
+logs/
+*.log
+AppRecovery.Api/logs/
