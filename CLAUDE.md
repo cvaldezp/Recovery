@@ -2,6 +2,12 @@
 
 Guía de trabajo para Claude Code en este proyecto. Leer completo antes de cualquier modificación.
 
+> Para una visión rápida del proyecto y onboarding:
+>
+> Ver: [`docs/estado-del-proyecto.md`](docs/estado-del-proyecto.md)
+>
+> Este documento contiene el resumen ejecutivo y referencias a toda la documentación relevante.
+
 ---
 
 ## Contexto del proyecto
@@ -18,6 +24,46 @@ Sistema en desarrollo activo. Cualquier error en el flujo de cambio de contrase�
 > **Decisión de arquitectura 2026-05-30:** `AppRecovery.Api` fue eliminado del working tree.
 > La arquitectura vigente es `AppRecovery.Web → APIs externas ActiveDirectory (USFQ)`.
 > Ver: `docs/decision-eliminar-apprecovery-api.md`
+
+---
+
+## Estado actual del proyecto
+
+### Entorno
+
+Este proyecto se desarrolla actualmente para uso local y pruebas en ambiente de desarrollo.  
+Las publicaciones actuales se realizan únicamente en servidores de desarrollo (DEVL).  
+**No existe todavía una publicación productiva de esta versión del sistema.**
+
+### Criterio de decisiones
+
+Mientras el proyecto permanezca en desarrollo:
+
+- Priorizar funcionalidad, mantenibilidad y documentación.
+- Corregir riesgos de seguridad razonables que no alteren la arquitectura.
+- No introducir complejidad arquitectónica prematura.
+- No crear nuevos backends, proxies o microservicios únicamente por motivos teóricos de seguridad.
+- Documentar claramente las deudas técnicas y riesgos pendientes.
+
+### Riesgos aceptados temporalmente
+
+Los siguientes puntos quedan documentados como deuda técnica conocida para una futura fase de endurecimiento de seguridad. **No implementar correcciones para estos puntos hasta que se planifique la publicación productiva:**
+
+- Uso de variables `VITE_*` relacionadas con OAuth (`VITE_API_TOKEN_CLIENT_SECRET`, `VITE_MAIL_CLIENT_SECRET`).
+- Uso de variables `VITE_*` relacionadas con correo.
+- Dependencia directa del frontend hacia APIs corporativas sin backend intermediario.
+- Ausencia de Azure Key Vault.
+- Ausencia de backend proxy para ocultar secretos.
+
+### Fase futura — cuando se planifique publicación productiva
+
+1. Revisar arquitectura completa.
+2. Revisar gestión de secretos.
+3. Evaluar Azure Key Vault.
+4. Evaluar backend/proxy de seguridad.
+5. Realizar auditoría de seguridad completa.
+
+**Por ahora: solo documentar. No implementar.**
 
 ---
 
@@ -156,7 +202,7 @@ Todas bajo `VITE_API_GENERAL_ROOT`:
 |---|---|---|---|
 | `VITE_MAIL_CLIENT_SECRET` expuesto en bundle JS | `mailService.js:11` + `.env:26` | Crítica | Pendiente |
 | `VITE_API_TOKEN_CLIENT_SECRET` expuesto en bundle JS | `auth.jsx:8` + `.env:7` | Crítica | Pendiente |
-| OTP generado con `Math.random()` (no criptográfico) | `containers/index.jsx:310,388` | Crítica | Pendiente |
+| OTP generado en el cliente (frontend) y conocido por quien inicia la recuperación | `containers/index.jsx:319,397` | Crítica | Pendiente — `Math.random()` es agravante, no la causa; validación server-side no mitiga (valida secreto de origen cliente) |
 | `.env.production` no existe — build usa API devl | `.env:10` | Alta | Pendiente |
 | IP hardcodeada `"127.0.0.1"` en payloads | `containers/index.jsx:323,401` | Media | Pendiente |
 | `console.error` expone datos de respuesta del servidor | `mailService.js:26-27` | Media | Pendiente |
