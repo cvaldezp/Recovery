@@ -13,7 +13,10 @@ const App = () => {
         const auth = await getRefreshToken().catch(() => {});
         sessionStorage.setItem("ACCESS_TOKEN", auth?.access_token);
       } catch (err) {
-        console.error("Error al obtener token de sesión:", err);
+        console.error("[App] No se pudo inicializar la sesión.");
+        if (import.meta.env.DEV) {
+          console.error("[App] Detalle:", err.message);
+        }
       }
     }
     fetchUserSession();

@@ -21,17 +21,16 @@ export const mailService = {
       });
       return response.data.access_token;
     } catch (error) {
-      if (error.response) {
-        // El servidor respondió con un error (400, 401, etc)
-        console.error('Error de respuesta del servidor de identidad:', error.response.data);
-        console.error('Status:', error.response.status);
-      } else if (error.request) {
-        // La petición se hizo pero no hubo respuesta (posible CORS)
-        console.error('No se recibió respuesta (posible error de CORS):', error.request);
-      } else {
-        console.error('Error configurando la petición:', error.message);
+      if (import.meta.env.DEV) {
+        if (error.response) {
+          console.error('[mailService] Error de autenticación — Status:', error.response.status);
+        } else if (error.request) {
+          console.error('[mailService] Sin respuesta del servidor de correos.');
+        } else {
+          console.error('[mailService] Error al configurar la petición:', error.message);
+        }
       }
-      throw new Error('No se pudo autenticar con el servicio de correos. Revisa la consola para más detalles.');
+      throw new Error('No se pudo autenticar con el servicio de correos.');
     }
   },
 
@@ -64,7 +63,9 @@ export const mailService = {
 
       return response.data;
     } catch (error) {
-      console.error('Error enviando correo:', error);
+      if (import.meta.env.DEV) {
+        console.error('[mailService] Error al enviar correo:', error.message);
+      }
       throw error;
     }
   }

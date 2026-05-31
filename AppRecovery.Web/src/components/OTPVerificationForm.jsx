@@ -52,7 +52,9 @@ const OTPVerificationForm = ({ maskedEmail, recoveryId, remainingTime, onVerify,
       setCountdown(60);
       setCanResend(false);
     } catch (err) {
-      console.error(err);
+      if (import.meta.env.DEV) {
+        console.error("[OTPVerificationForm] Error al reenviar código:", err.message);
+      }
     } finally {
       setResending(false);
     }

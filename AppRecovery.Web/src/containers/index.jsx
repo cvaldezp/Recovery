@@ -55,10 +55,14 @@ export const Home = () => {
     const rid = queryParams.get("rid");
 
     if (rid) {
-      console.log("🔍 Detectado rid en URL:", rid);
+      if (import.meta.env.DEV) {
+        console.log("[Recovery] Restaurando sesión desde enlace de correo.");
+      }
       apiService.getRecoveryInfo(rid)
         .then(response => {
-          console.log("📦 Respuesta de GetRecoveryInfo:", response);
+          if (import.meta.env.DEV) {
+            console.log("[Recovery] GetRecoveryInfo respondió. isSuccessful:", response.isSuccessful);
+          }
           if (response.isSuccessful) {
             const data = response.result;
             setRecoveryId(rid);
@@ -84,7 +88,10 @@ export const Home = () => {
           }
         })
         .catch(err => {
-          console.error("❌ Error al recuperar info de sesión:", err);
+          console.error("[Recovery] No se pudo restaurar la sesión desde el enlace.");
+          if (import.meta.env.DEV) {
+            console.error("[Recovery] Detalle:", err.message);
+          }
         });
     } else {
       // Fallback: Si no hay URL, intentamos con localStorage
@@ -208,7 +215,9 @@ export const Home = () => {
         const data = await apiService.getConfig();
         setConfig(data);
       } catch (err) {
-        console.error(err);
+        if (import.meta.env.DEV) {
+          console.error("[Config] Error al cargar configuración:", err.message);
+        }
         Swal.fire({
           icon: "error",
           title: "Error de conexión",
