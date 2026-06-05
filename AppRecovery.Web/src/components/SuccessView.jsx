@@ -23,7 +23,7 @@ const SuccessView = ({ maskedEmails, onBack, ui }) => {
                 </ListItemIcon>
                 <ListItemText
                   primary={email}
-                  primaryTypographyProps={{ fontWeight: 600, fontSize: '0.95rem' }}
+                  slotProps={{ primary: { fontWeight: 600, fontSize: '0.95rem' } }}
                 />
               </ListItem>
               {index < maskedEmails.length - 1 && <Divider />}

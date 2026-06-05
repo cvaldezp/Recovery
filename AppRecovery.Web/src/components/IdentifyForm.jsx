@@ -165,7 +165,7 @@ const IdentifyForm = ({ onSubmit, config }) => {
                           {...input}
                           fullWidth
                           placeholder="Ej. 00xxxxxx"
-                          inputProps={{ maxLength: 8 }}
+                          slotProps={{ htmlInput: { maxLength: 8 } }}
                           onChange={(e) => handleInputChange(e, "codBanner", form.change)}
                           error={meta.touched && !!meta.error}
                           helperText={meta.touched && meta.error}
@@ -188,7 +188,7 @@ const IdentifyForm = ({ onSubmit, config }) => {
                           {...input}
                           fullWidth
                           placeholder="Ej. 17xxxxxxx6"
-                          inputProps={{ maxLength: 10 }}
+                          slotProps={{ htmlInput: { maxLength: 10 } }}
                           onChange={(e) => handleInputChange(e, "cedula", form.change)}
                           error={meta.touched && !!meta.error}
                           helperText={meta.touched && meta.error}

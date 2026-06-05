@@ -74,14 +74,16 @@ const NewPasswordForm = ({ onSubmit }) => {
                     label="Contraseña Nueva"
                     variant="outlined"
                     sx={{ mb: 3 }}
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton onClick={() => setShowPass(!showPass)}>
-                            {showPass ? <VisibilityOff /> : <Visibility />}
-                          </IconButton>
-                        </InputAdornment>
-                      )
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton onClick={() => setShowPass(!showPass)}>
+                              {showPass ? <VisibilityOff /> : <Visibility />}
+                            </IconButton>
+                          </InputAdornment>
+                        )
+                      }
                     }}
                     error={meta.touched && !!meta.error}
                     helperText={meta.touched && meta.error}
@@ -114,12 +116,14 @@ const NewPasswordForm = ({ onSubmit }) => {
                         {req.met ? <CheckCircle sx={{ fontSize: 16, color: 'success.main' }} /> : <RadioButtonUnchecked sx={{ fontSize: 16, color: 'text.disabled' }} />}
                       </ListItemIcon>
                       <ListItemText 
-                        primary={req.label} 
-                        primaryTypographyProps={{ 
-                          variant: 'caption', 
-                          fontWeight: req.met ? 600 : 400,
-                          color: req.met ? 'success.main' : 'text.secondary' 
-                        }} 
+                        primary={req.label}
+                        slotProps={{
+                          primary: {
+                            variant: 'caption',
+                            fontWeight: req.met ? 600 : 400,
+                            color: req.met ? 'success.main' : 'text.secondary'
+                          }
+                        }}
                       />
                     </ListItem>
                   ))}
