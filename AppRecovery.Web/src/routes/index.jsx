@@ -17,7 +17,7 @@ export const RoutesApp = () => {
 
   // Si está autenticado y está en "/", lo mandamos a home
   if (location.pathname === "/") {
-    return <Navigate to="/home" replace />;
+    return <Navigate to={`/home${location.search}`} replace />;
   }
 
   return (
