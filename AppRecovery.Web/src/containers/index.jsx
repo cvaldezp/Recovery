@@ -1,8 +1,5 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import {
-  ThemeProvider,
-  createTheme,
-  CssBaseline,
   Container,
   Box,
   Paper,
@@ -142,72 +139,6 @@ export const Home = () => {
     }
     return () => clearInterval(interval);
   }, [step, otpTimer]);
-
-  const theme = useMemo(
-    () =>
-      createTheme({
-        palette: {
-          primary: {
-            main: config?.ui?.styles?.primaryColor || "#b91b1b",
-          },
-          success: {
-            main: "#10b981",
-          },
-          background: {
-            default: "#f8fafc",
-          },
-        },
-        shape: {
-          borderRadius: 12,
-        },
-        typography: {
-          fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-          h1: { fontWeight: 700 },
-          h2: { fontWeight: 700 },
-          h4: { fontWeight: 700 },
-        },
-        components: {
-          MuiButton: {
-            defaultProps: {
-              variant: "outlined",
-              color: "primary",
-              size: "medium",
-            },
-            styleOverrides: {
-              root: {
-                borderRadius: 12,
-                textTransform: "none",
-                fontWeight: 700,
-                padding: "10px 24px",
-                transition: "all 0.2s ease-in-out",
-                borderWidth: '2px',
-                '&:hover': {
-                  borderWidth: '2px',
-                  transform: "translateY(-1px)",
-                  boxShadow: "0 4px 12px rgba(0, 0, 0, 0.08)",
-                },
-              },
-              outlinedPrimary: {
-                borderWidth: '2px',
-                '&:hover': {
-                  borderWidth: '2px',
-                  backgroundColor: "rgba(185, 27, 27, 0.04)",
-                },
-              },
-              containedPrimary: {
-                background: "linear-gradient(135deg, #b91b1b 0%, #ed1c24 100%)",
-                boxShadow: "0 4px 14px 0 rgba(185, 27, 27, 0.39)",
-                '&:hover': {
-                  background: "linear-gradient(135deg, #ed1c24 0%, #b91b1b 100%)",
-                  boxShadow: "0 6px 20px rgba(185, 27, 27, 0.23)",
-                },
-              },
-            },
-          },
-        },
-      }),
-    [config],
-  );
 
   useEffect(() => {
     async function loadConfig() {
