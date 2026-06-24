@@ -65,9 +65,10 @@ export const apiService = {
 };
 
 axios.interceptors.request.use((config) => {
-  config.headers.Authorization = `Bearer ${sessionStorage.getItem(
-    "ACCESS_TOKEN",
-  )}`;
+  const token = sessionStorage.getItem("ACCESS_TOKEN");
+  if (token && token !== "undefined" && token !== "null") {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
   return config;
 });
 

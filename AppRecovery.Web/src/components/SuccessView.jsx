@@ -1,8 +1,9 @@
 import React from 'react';
 import { Box, Typography, Button, List, ListItem, ListItemIcon, ListItemText, Divider, Paper } from '@mui/material';
-import { Email, Info, MarkEmailRead } from '@mui/icons-material';
+import { Email, MarkEmailRead } from '@mui/icons-material';
+import SupportContactNote from './SupportContactNote';
 
-const SuccessView = ({ maskedEmails, onBack, ui }) => {
+const SuccessView = ({ maskedEmails, accounts = [], onBack, ui }) => {
   return (
     <Box sx={{ animateFadeIn: true }}>
       <Box sx={{ color: 'primary.main', mb: 3 }}>
@@ -32,29 +33,7 @@ const SuccessView = ({ maskedEmails, onBack, ui }) => {
         </List>
       </Paper>
 
-      <Box sx={{
-        bgcolor: 'rgba(185, 27, 27, 0.04)',
-        p: 2,
-        borderRadius: 3,
-        border: '1px solid rgba(185, 27, 27, 0.1)',
-        textAlign: 'left',
-        mb: 4,
-        display: 'flex',
-        gap: 2
-      }}>
-        <Info color="primary" />
-        <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main', mb: 0.5 }}>
-            ¡Nota importante!
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ display: 'block', lineHeight: 1.5, fontSize: '0.85rem' }}>
-            Si ya no usas este correo o no lo reconoces, comunícate con <strong>Oficina de Registro</strong> para actualizarlo:
-            <a href={`mailto:${ui?.supportEmail || 'registro@usfq.edu.ec'}`} style={{ color: 'primary.main', fontWeight: 800, marginLeft: '6px', textDecoration: 'underline' }}>
-              {ui?.supportEmail || 'registro@usfq.edu.ec'}
-            </a>
-          </Typography>
-        </Box>
-      </Box>
+      <SupportContactNote accounts={accounts} />
 
       <Button
         variant="outlined"

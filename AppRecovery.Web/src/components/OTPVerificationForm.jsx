@@ -9,10 +9,11 @@ import {
   CircularProgress,
   Link
 } from '@mui/material';
-import { AccessTime, MarkEmailRead, Info } from '@mui/icons-material';
+import { AccessTime, MarkEmailRead } from '@mui/icons-material';
 import { theme } from '../styles/theme';
+import SupportContactNote from './SupportContactNote';
 
-const OTPVerificationForm = ({ maskedEmail, recoveryId, remainingTime, onVerify, onResend, onCancel, ui }) => {
+const OTPVerificationForm = ({ maskedEmail, recoveryId, remainingTime, onVerify, onResend, onCancel, ui, currentAccount }) => {
   const [countdown, setCountdown] = useState(60);
   const [canResend, setCanResend] = useState(false);
   const [resending, setResending] = useState(false);
@@ -234,29 +235,7 @@ const OTPVerificationForm = ({ maskedEmail, recoveryId, remainingTime, onVerify,
             </Button>
 
 
-            <Box sx={{
-              bgcolor: 'rgba(185, 27, 27, 0.04)',
-              p: 2,
-              borderRadius: 3,
-              border: '1px solid rgba(185, 27, 27, 0.1)',
-              textAlign: 'left',
-              mb: 4,
-              display: 'flex',
-              gap: 2
-            }}>
-              <Info color="primary" />
-              <Box>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main', mb: 0.5 }}>
-                  ¡Nota importante!
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ display: 'block', lineHeight: 1.5, fontSize: '0.85rem' }}>
-                  Si ya no usas este correo o no lo reconoces, comunícate con <strong>Oficina de Registro</strong> para actualizarlo:
-                  <a href={`mailto:${ui?.supportEmail || 'registro@usfq.edu.ec'}`} style={{ color: 'primary.main', fontWeight: 800, marginLeft: '6px', textDecoration: 'underline' }}>
-                    {ui?.supportEmail || 'registro@usfq.edu.ec'}
-                  </a>
-                </Typography>
-              </Box>
-            </Box>
+            <SupportContactNote accounts={currentAccount ? [currentAccount] : []} />
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <AccessTime sx={{ fontSize: 18, color: countdown > 0 ? 'text.secondary' : 'primary.main' }} />

@@ -19,6 +19,7 @@ import IdentifyForm from "../components/IdentifyForm";
 import SuccessView from "../components/SuccessView";
 import OTPVerificationForm from "../components/OTPVerificationForm";
 import NewPasswordForm from "../components/NewPasswordForm";
+import GlobalLoader from "../components/GlobalLoader";
 import "../App.css";
 import PopUpAlert from "../components/PopUpAlert";
 
@@ -29,6 +30,7 @@ export const Home = () => {
 
   // Estados para el flujo de recuperación
   const [maskedEmails, setMaskedEmails] = useState([]);
+  const [recordarAccounts, setRecordarAccounts] = useState([]);
   const [recoveryId, setRecoveryId] = useState(null);
   const [recoveryMaskedEmail, setRecoveryMaskedEmail] = useState("");
   const [currentAccount, setCurrentAccount] = useState(null);
@@ -38,6 +40,18 @@ export const Home = () => {
   const [popupMessage, setPopupMessage] = useState("");
   const [popupType, setPopupType] = useState("error");
   const [popupTitle, setPopupTitle] = useState(null);
+
+  // Loader corporativo global (overlay con GIF). Se usa en las operaciones
+  // asíncronas del usuario: recordar cuenta, recuperación (Identify→OTP→NewPass→Success)
+  // y reenvío de código.
+  const [overlayOpen, setOverlayOpen] = useState(false);
+  const [overlayText, setOverlayText] = useState("");
+
+  const showLoader = (text = "") => {
+    setOverlayText(text);
+    setOverlayOpen(true);
+  };
+  const hideLoader = () => setOverlayOpen(false);
 
   const showAlert = (message, type = "error", title = null) => {
     setPopupMessage(message);
@@ -174,6 +188,12 @@ export const Home = () => {
   };
 
   const handleIdentifySubmit = async (values) => {
+    // Recordar cuenta (Identify → Success) o recuperación (Identify → OTP).
+    showLoader(
+      values.tipoOperacion === "recordar"
+        ? "Buscando tu cuenta..."
+        : "Validando información..."
+    );
     try {
       if (values.tipoOperacion === "recordar") {
         let response = null;
@@ -190,7 +210,7 @@ export const Home = () => {
         if (!accounts || accounts.length === 0) {
           const tipoTexto =
             values.tipoDocumento === "Banner"
-              ? "al Banner"
+              ? "al Código Banner"
               : values.tipoDocumento === "Cedula"
                 ? "a la cédula"
                 : "al pasaporte";
@@ -206,7 +226,7 @@ export const Home = () => {
           const email = curr.customExternalEmailAddress?.trim().toLowerCase();
           if (email) {
             if (!acc[email]) acc[email] = [];
-            acc[email].push(`${curr.email} (Usuario: ${curr.mailNickname})`);
+            acc[email].push(`${curr.email}`);
           }
           return acc;
         }, {});
@@ -227,13 +247,14 @@ export const Home = () => {
 
           await mailService.sendMail(
             email,
-            "Recordatorio de Cuenta Institucional",
+            "Recordatorio de Cuenta Institucional - USFQ",
             "recordarCuenta",
             { Cuentas: listaCuentasHtml },
           );
         }
 
         setMaskedEmails(emailsEnviados.map((e) => maskEmail(e)));
+        setRecordarAccounts(accounts);
         setStep("success");
       } else {
         // Operación: cambiar
@@ -298,10 +319,14 @@ export const Home = () => {
       const serverError = err.response?.data?.errorMessages?.[0] || err.response?.data?.message;
       showAlert(serverError || err.message || "Ocurrió un error.", "error");
       return;
+    } finally {
+      hideLoader();
     }
   };
 
   const handleVerifyOTP = async (values) => {
+    // Transición OTP → Nueva Contraseña.
+    showLoader("Verificando código...");
     try {
       const response = await apiService.verifyCode({
         RecoveryId: recoveryId,
@@ -318,13 +343,15 @@ export const Home = () => {
       const serverError = err.response?.data?.errorMessages?.[0] || err.response?.data?.message;
       showAlert(serverError || err.message || "Ocurrió un error.", "error");
       return;
+    } finally {
+      hideLoader();
     }
   };
 
   const handleResendOTP = async () => {
+    if (!currentAccount) return;
+    showLoader("Reenviando código...");
     try {
-      if (!currentAccount) return;
-
       const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
       const expirationMinutes = parseInt(import.meta.env.VITE_OTP_EXPIRATION_MINUTES) || 15;
 
@@ -365,14 +392,18 @@ export const Home = () => {
         },
       );
 
-      showAlert(`Se ha enviado un nuevo código al correo ${maskEmail(currentAccount.customExternalEmailAddress)}`, "success", "Código reenviado");
+      showAlert(`Se ha enviado un nuevo código al correo ${maskEmail(currentAccount.customExternalEmailAddress)}`, "success", "Código de Verificación reenviado");
     } catch (err) {
       const serverError = err.response?.data?.errorMessages?.[0] || err.response?.data?.message;
       showAlert(serverError || err.message, "error");
+    } finally {
+      hideLoader();
     }
   };
 
   const handleSetPassword = async (values) => {
+    // Transición Nueva Contraseña → Success.
+    showLoader("Actualizando contraseña...");
     try {
       const response = await apiService.setPassword({
         RecoveryId: recoveryId,
@@ -398,13 +429,18 @@ export const Home = () => {
       const serverError = err.response?.data?.errorMessages?.[0] || err.response?.data?.message;
       showAlert(serverError || err.message || "Ocurrió un error.", "error");
       return;
+    } finally {
+      hideLoader();
     }
   };
 
   const formatTime = (seconds) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+    const safe = Math.max(0, seconds);
+    const hrs = Math.floor(safe / 3600);
+    const mins = Math.floor((safe % 3600) / 60);
+    const secs = safe % 60;
+    const pad = (n) => n.toString().padStart(2, "0");
+    return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
   };
 
   const handleCancelRecovery = () => {
@@ -548,6 +584,7 @@ export const Home = () => {
               {step === "success" && (
                 <SuccessView
                   maskedEmails={maskedEmails}
+                  accounts={recordarAccounts}
                   ui={config?.ui}
                   onBack={() => setStep("identify")}
                 />
@@ -562,6 +599,7 @@ export const Home = () => {
                   onResend={handleResendOTP}
                   onCancel={handleCancelRecovery}
                   ui={config?.ui}
+                  currentAccount={currentAccount}
                 />
               )}
 
@@ -649,6 +687,8 @@ export const Home = () => {
         onCancel={() => setPopupAlert(false)}
         onConfirm={() => setPopupAlert(false)}
       />
+
+      <GlobalLoader open={overlayOpen} text={overlayText} />
     </>
   );
 };

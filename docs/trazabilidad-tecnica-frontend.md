@@ -92,7 +92,7 @@ Regla de oro respetada en todo el código: **nunca se usa `result` sin antes com
 
 - Obtiene token de correo (`getAccessToken`, §7.3), renderiza plantilla `recordarCuenta` dentro de `base` (`emailTemplates.js:58-64, 2-57`) y hace `POST VITE_MAIL_SEND_URL` con:
   ```jsonc
-  { "to": ["correo@personal"], "cc": [], "cco": [], "asunto": "Recordatorio de Cuenta Institucional",
+  { "to": ["correo@personal"], "cc": [], "cco": [], "asunto": " - USFQ",
     "body": "‹HTML en Base64›", "sistema_solicitante": "account", "estado": "A" }
   ```
   (`mailService.js:47-62`)

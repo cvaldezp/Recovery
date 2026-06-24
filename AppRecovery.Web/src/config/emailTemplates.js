@@ -4,48 +4,54 @@ export const emailTemplates = {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>USFQ</title>
 </head>
 <body style="margin:0; padding:0; background-color:#efefef; font-family:Arial, Helvetica, sans-serif;">
     <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#efefef; margin:0; padding:0;">
         <tr>
-            <td align="center" style="padding:30px 10px;">
-                <table role="presentation" width="620" border="0" cellspacing="0" cellpadding="0" style="width:620px; max-width:620px;">
+            <td align="center" style="padding:24px 12px;">
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:600px; margin:0 auto;">
+                    <!-- Header -->
                     <tr>
-                        <td style="padding:0;">
-                            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#d4001a; border-top-left-radius:18px; border-top-right-radius:18px; overflow:hidden;">
+                        <td align="center" style="background-color:#d4001a; border-radius:14px 14px 0 0; padding:30px 20px;">
+                            <img src="https://www4.usfq.edu.ec/repo/images/W_USFQ_S.png" alt="USFQ" width="200" style="display:block; border:0; width:200px; max-width:100%; height:auto; margin:0 auto 14px auto;">
+                            <div style="font-size:17px; line-height:24px; font-weight:bold; color:#ffffff; text-align:center;">{{Titulo}}</div>
+                        </td>
+                    </tr>
+                    <!-- Contenido + disclaimer -->
+                    <tr>
+                        <td style="background-color:#ffffff; padding:28px 24px; font-size:16px; line-height:26px; color:#3f3f3f;">
+                            {{Contenido}}
+                            <!-- Aviso de Spam: aplica a todos los correos de usuario vía template base -->
+                            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:22px;">
                                 <tr>
-                                    <td align="center" style="padding:34px 20px 32px 20px;">
-                                        <img src="https://www4.usfq.edu.ec/repo/images/W_USFQ_S.png" alt="USFQ" width="210" style="display:block; border:0; width:210px; height:auto; margin:0 auto 18px auto;">
-                                        <div style="font-size:18px; line-height:26px; font-weight:bold; color:#ffffff; text-align:center;">
-                                            {{Titulo}}
-                                        </div>
+                                    <td style="background-color:#fff8e1; border-left:4px solid #f9a825; padding:12px 16px; font-size:13px; line-height:20px; color:#5d4037;">
+                                        <strong style="color:#5d4037;">Importante:</strong>&nbsp;Si no encuentras este correo en tu bandeja de entrada, revisa tu carpeta de <strong style="color:#5d4037;">Correo No Deseado (Spam)</strong>.
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- Disclaimer institucional automático (compartido por todos los correos vía template base) -->
+                            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:26px;">
+                                <tr>
+                                    <td style="border-top:1px solid #e0e0e0; padding-top:16px; font-size:11px; line-height:16px; color:#999999;">
+                                        Este correo fue generado automáticamente por la USFQ. Por favor, no responda a este mensaje.
+                                        Si requiere asistencia o tiene alguna consulta relacionada con esta solicitud,
+                                        comuníquese con el equipo de soporte a través de
+                                        <a href="mailto:dragonhelp@usfq.edu.ec" style="color:#b91b1b; text-decoration:none;">
+                                            dragonhelp@usfq.edu.ec
+                                        </a>.
                                     </td>
                                 </tr>
                             </table>
                         </td>
                     </tr>
+                    <!-- Footer -->
                     <tr>
-                        <td style="padding:0;">
-                            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#ffffff;">
-                                <tr>
-                                    <td style="padding:38px 36px 34px 36px; font-size:16px; line-height:28px; color:#3f3f3f;">
-                                        {{Contenido}}
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="padding:0;">
-                            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#f7f7f7; border-bottom-left-radius:18px; border-bottom-right-radius:18px; overflow:hidden;">
-                                <tr>
-                                    <td align="center" style="padding:18px 15px 20px 15px; font-size:12px; line-height:18px; color:#777777;">
-                                        <strong style="color:#c40018;">Universidad San Francisco de Quito</strong><br>
-                                        Sistema de Recuperación de Cuentas • USFQ
-                                    </td>
-                                </tr>
-                            </table>
+                        <td align="center" style="background-color:#f7f7f7; border-radius:0 0 14px 14px; padding:18px 16px; font-size:12px; line-height:18px; color:#777777;">
+                            <strong style="color:#c40018;">Universidad San Francisco de Quito</strong><br>
+                            Sistema de Recuperación de Cuentas
                         </td>
                     </tr>
                 </table>

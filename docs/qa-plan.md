@@ -118,7 +118,7 @@
 - **Esperado:** `mailService.getAccessToken` hace `POST VITE_API_TOKEN_BASE_URL` form-urlencoded con `VITE_MAIL_*` (`mailService.js:8-35`) usando `mailAxios` propio (no el interceptor global). Token no cacheado: se pide en cada `sendMail`.
 
 ### TM-02 — Correo de recordatorio · Prioridad: Alta
-- **Esperado:** `sendMail(correo,"Recordatorio de Cuenta Institucional","recordarCuenta",{Cuentas})`; plantilla `recordarCuenta` renderizada dentro de `base`; `body` en Base64 UTF-8 (`mailService.js:52`).
+- **Esperado:** `sendMail(correo,"Recordatorio de Cuenta Institucional - USFQ","recordarCuenta",{Cuentas})`; plantilla `recordarCuenta` renderizada dentro de `base`; `body` en Base64 UTF-8 (`mailService.js:52`).
 
 ### TM-03 — Correo de código OTP · Prioridad: Crítica
 - **Esperado:** `sendMail(correo,"Código de Verificación - USFQ","recoveryCode",{Codigo,Enlace})`; el correo muestra el código y botón "Continuar Recuperación" con `?rid=` (`emailTemplates.js:65-79`).

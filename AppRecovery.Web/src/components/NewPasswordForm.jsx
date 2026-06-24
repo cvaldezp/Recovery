@@ -1,22 +1,20 @@
 import React, { useState } from 'react';
 import { Form, Field } from 'react-final-form';
-import { 
-  Box, 
-  Typography, 
-  TextField, 
-  Button, 
+import {
+  Box,
+  Typography,
+  TextField,
+  Button,
   Alert,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
+  Stack,
   IconButton,
   InputAdornment
 } from '@mui/material';
-import { 
-  CheckCircle, 
-  RadioButtonUnchecked, 
-  Visibility, 
+import {
+  CheckCircle,
+  Cancel,
+  InfoOutlined,
+  Visibility,
   VisibilityOff,
   VpnKey
 } from '@mui/icons-material';
@@ -42,11 +40,11 @@ const NewPasswordForm = ({ onSubmit }) => {
   };
 
   const getRequirements = (pass = '') => [
-    { label: 'Al menos 16 caracteres', met: pass.length >= 16 },
-    { label: 'Una letra mayúscula', met: /[A-Z]/.test(pass) },
-    { label: 'Una letra minúscula', met: /[a-z]/.test(pass) },
-    { label: 'Un número', met: /[0-9]/.test(pass) },
-    { label: 'Un carácter especial (!@#$%^&*)', met: /[!@#$%^&*(),.?":{}|<>]/.test(pass) },
+    { label: 'Mínimo 16 caracteres.', met: pass.length >= 16 },
+    { label: 'Al menos una mayúscula.', met: /[A-Z]/.test(pass) },
+    { label: 'Al menos una minúscula.', met: /[a-z]/.test(pass) },
+    { label: 'Al menos un número.', met: /[0-9]/.test(pass) },
+    { label: 'Al menos un carácter especial (! @ # $ % ^ & *).', met: /[!@#$%^&*(),.?":{}|<>]/.test(pass) },
   ];
 
   return (
@@ -105,29 +103,47 @@ const NewPasswordForm = ({ onSubmit }) => {
                 )}
               </Field>
 
-              <Box sx={{ mt: 3, p: 2, bgcolor: '#f8fafc', borderRadius: 3 }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.secondary', display: 'block', mb: 1 }}>
-                  REQUISITOS DE SEGURIDAD:
+              <Box sx={{ mt: 3, p: 2.5, bgcolor: '#eff6ff', borderRadius: 3, border: '1px solid #dbeafe' }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 1.5 }}>
+                  Requisitos de seguridad para tu contraseña:
                 </Typography>
-                <List dense>
+                <Stack spacing={1}>
                   {getRequirements(values.newPassword).map((req, i) => (
-                    <ListItem key={i} sx={{ px: 0, py: 0.2 }}>
-                      <ListItemIcon sx={{ minWidth: 28 }}>
-                        {req.met ? <CheckCircle sx={{ fontSize: 16, color: 'success.main' }} /> : <RadioButtonUnchecked sx={{ fontSize: 16, color: 'text.disabled' }} />}
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary={req.label}
-                        slotProps={{
-                          primary: {
-                            variant: 'caption',
-                            fontWeight: req.met ? 600 : 400,
-                            color: req.met ? 'success.main' : 'text.secondary'
-                          }
+                    <Box key={i} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+                      {req.met
+                        ? <CheckCircle sx={{ fontSize: 18, color: 'success.main', mt: '2px', flexShrink: 0 }} />
+                        : <Cancel sx={{ fontSize: 18, color: 'error.main', mt: '2px', flexShrink: 0 }} />}
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          textAlign: 'left',
+                          fontWeight: req.met ? 600 : 400,
+                          color: req.met ? 'success.main' : 'text.secondary',
                         }}
-                      />
-                    </ListItem>
+                      >
+                        {req.label}
+                      </Typography>
+                    </Box>
                   ))}
-                </List>
+                </Stack>
+
+                {/* Nota informativa: la política de nombre/apellido la valida Active Directory en el
+                    backend. No es un requisito dinámico ni participa en validate(); solo informa. */}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 1,
+                    mt: 1.5,
+                    pt: 1.5,
+                    borderTop: '1px dashed #bfdbfe',
+                  }}
+                >
+                  <InfoOutlined sx={{ fontSize: 18, color: 'info.main', mt: '2px', flexShrink: 0 }} />
+                  <Typography variant="body2" sx={{ textAlign: 'left', color: 'text.secondary' }}>
+                    La contraseña no debe contener información personal como tu nombre o apellido. Esta validación será verificada al momento de cambiar la contraseña.
+                  </Typography>
+                </Box>
               </Box>
             </Box>
 

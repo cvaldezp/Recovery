@@ -11,7 +11,11 @@ const App = () => {
     async function fetchUserSession() {
       try {
         const auth = await getClientCredentials().catch(() => {});
-        sessionStorage.setItem("ACCESS_TOKEN", auth?.access_token);
+        if (auth?.access_token) {
+          sessionStorage.setItem("ACCESS_TOKEN", auth.access_token);
+        } else {
+          sessionStorage.removeItem("ACCESS_TOKEN");
+        }
       } catch (err) {
         console.error("[App] No se pudo inicializar la sesión.");
         if (import.meta.env.DEV) {
